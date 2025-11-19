@@ -1,10 +1,14 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
+import authRoutes from './modules/auth/routes';
+import dotenv from 'dotenv';
 
+dotenv.config();
 
 const app = express();
 app.use(cookieParser()); // parse cookies
 app.use(express.json()); // parse JSON bodies
+app.use('/api/auth', authRoutes);
 
 
 const port = process.env.PORT || 4000;
